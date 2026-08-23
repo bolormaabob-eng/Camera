@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зураг авах</title>
+</head>
+<body>
+  <h2>📷 Зураг авах</h2>
+
+  <video id="camera" autoplay playsinline width="100%"></video>
+  <br><br>
+  <button id="start">Камер нээх</button>
+  <button id="take">Зураг авах</button>
+
+  <canvas id="photo" style="display:none;"></canvas>
+  <br>
+  <img id="result" width="100%">
+
+  <script>
+    const video = document.getElementById("camera");
+    const canvas = document.getElementById("photo");
+    const result = document.getElementById("result");
+
+    document.getElementById("start").onclick = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true
+        });
+        video.srcObject = stream;
+      } catch (error) {
+        alert("Камер ашиглах зөвшөөрөл өгнө үү.");
+      }
+    };
+
+    document.getElementById("take").onclick = () => {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+
+      canvas.getContext("2d").drawImage(
+        video, 0, 0, canvas.width, canvas.height
+      );
+
+      result.src = canvas.toDataURL("image/png");
+    };
+  </script>
+</body>
+</html>
